@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>William - The Aura King</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#000428,#004e92);
+    color:white;
+    overflow-x:hidden;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    font-size:5rem;
+    text-shadow:0 0 20px cyan;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px cyan; }
+    to{ text-shadow:0 0 40px cyan,0 0 80px blue; }
+}
+
+.subtitle{
+    font-size:1.5rem;
+    margin-top:15px;
+    max-width:700px;
+}
+
+.card-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    padding:50px 20px;
+}
+
+.card{
+    width:300px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:25px;
+    transition:0.3s;
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.05);
+    box-shadow:0 0 25px cyan;
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+
+.counter{
+    font-size:4rem;
+    font-weight:bold;
+    color:gold;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:rgba(0,0,0,0.4);
+}
+
+button{
+    margin-top:20px;
+    padding:15px 30px;
+    border:none;
+    border-radius:50px;
+    background:cyan;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:white;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <h1>WILLIAM</h1>
+    <p class="subtitle">
+        Officially certified as the Coolest Human, Highest Aura Holder,
+        Maximum Rizz Generator, and Supreme Skibidi Champion.
+    </p>
+
+    <div class="counter" id="aura">0</div>
+    <p>Aura Level</p>
+
+    <button onclick="increaseAura()">Gain More Aura</button>
+</section>
+
+<section class="card-container">
+
+    <div class="card">
+        <h2>🔥 Rizz Level</h2>
+        <p>Scientists attempted to measure William's rizz. The machines exploded.</p>
+    </div>
+
+    <div class="card">
+        <h2>⚡ Coolness</h2>
+        <p>Coolness level exceeds all known limits.</p>
+    </div>
+
+    <div class="card">
+        <h2>👑 Skibidi Ranking</h2>
+        <p>Ranked #1 globally by absolutely nobody, but everyone agrees.</p>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 William. All Rights Reserved.</p>
+</footer>
+
+<script>
+let aura = 1000000;
+
+function increaseAura(){
+    aura += Math.floor(Math.random() * 5000) + 1000;
+    document.getElementById("aura").innerText =
+    aura.toLocaleString();
+}
+
+document.getElementById("aura").innerText =
+aura.toLocaleString();
+</script>
+
+</body>
+</html>
